@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101114">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PHYSIQUE 2.0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>PHYSIQUE 2.0</title>
+<style>
+:root{--bg:#0b0c0f;--panel:#15171c;--panel2:#1c1f26;--line:#292d36;--text:#f4f5f7;--muted:#9ba2ae;--accent:#c7f36b;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px 18px 16px;max-width:900px;margin:auto}header .eyebrow{color:var(--accent);font-size:11px;letter-spacing:2px;font-weight:800}h1{margin:4px 0;font-size:28px;letter-spacing:-1px}header p{color:var(--muted);margin:4px 0}
+nav{display:flex;gap:8px;overflow:auto;padding:0 18px 14px;max-width:900px;margin:auto}button,.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:12px;font-weight:650;cursor:pointer}.tab.active,.primary{background:var(--accent);color:#111;border-color:var(--accent)}
+main{max-width:900px;margin:auto;padding:0 18px 40px}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}.card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted)}.big{font-size:27px;font-weight:800;letter-spacing:-1px}.accent{color:var(--accent)}.bar{height:8px;background:#30343d;border-radius:20px;overflow:hidden;margin-top:9px}.bar span{display:block;height:100%;background:var(--accent);width:0}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#101217;color:var(--text);font:inherit}textarea{min-height:65px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}.item .grow{flex:1}.item small{display:block;color:var(--muted)}.pill{font-size:11px;color:var(--accent);border:1px solid #52652d;border-radius:30px;padding:3px 8px}
+button.small{padding:7px 10px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.log{padding:10px 0;border-bottom:1px solid var(--line)}.log:last-child{border:0}.empty{color:var(--muted);padding:12px 0}.notice{font-size:12px;color:var(--muted);line-height:1.5}.danger{color:var(--danger)}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.big{font-size:23px}.row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">YOUR PERSONAL FITNESS COMMAND CENTRE</div><h1>PHYSIQUE <span class="accent">2.0</span></h1><p id="today"></p></header>
+<nav>
+<button class="tab active" data-view="home">Overview</button><button class="tab" data-view="training">Training</button><button class="tab" data-view="diet">Nutrition</button><button class="tab" data-view="progress">Progress</button><button class="tab" data-view="history">History</button>
+</nav>
+<main>
+<section id="home" class="view active">
+ <div class="grid">
+  <div class="card"><div class="muted">CALORIES</div><div class="big" id="calories">0</div><div class="muted">of <span id="calTarget">2300</span> kcal</div><div class="bar"><span id="calBar"></span></div></div>
+  <div class="card"><div class="muted">PROTEIN</div><div class="big" id="protein">0g</div><div class="muted">of <span id="proTarget">110</span> g</div><div class="bar"><span id="proBar"></span></div></div>
+  <div class="card"><div class="muted">WATER</div><div class="big" id="water">0</div><div class="muted">of 8 glasses</div><div class="bar"><span id="waterBar"></span></div><div class="actions"><button class="small" onclick="addWater(-1)">−</button><button class="small" onclick="addWater(1)">+ glass</button></div></div>
+  <div class="card"><div class="muted">WORKOUT</div><div class="big" id="workoutStatus">Pending</div><div class="muted" id="workoutName">Push day</div><div class="bar"><span id="workBar"></span></div></div>
+ </div>
+ <div class="card"><h2>Today's focus</h2><p id="focus" class="muted"></p><div class="actions"><button class="primary" onclick="show('training')">Open workout</button><button onclick="show('diet')">Log food</button></div></div>
+ <div class="card"><h3>Daily check-in</h3><div class="row"><div><label>Sleep (hours)</label><input id="sleep" type="number" min="0" max="24" step=".5" placeholder="e.g. 8"></div><div><label>Steps (optional)</label><input id="steps" type="number" min="0" placeholder="e.g. 6000"></div></div><label>How are you feeling?</label><select id="mood"><option value="">Choose</option><option>Good</option><option>Okay</option><option>Tired</option><option>Not feeling well</option></select><button class="primary" onclick="saveCheckin()">Save check-in</button></div>
+</section>
+<section id="training" class="view">
+ <div class="card"><h2 id="trainingTitle">Monday · Push</h2><p class="muted" id="trainingNote">Controlled reps. Stop if you feel pain. Leave 1–2 good reps in reserve.</p><div id="exerciseList"></div><div class="actions"><button class="primary" onclick="finishWorkout()">Finish workout</button><button onclick="resetWorkout()">Reset ticks</button></div></div>
+ <div class="card"><h3>Weekly split</h3><div class="muted">Mon Push · Tue Recovery · Wed Legs/Core · Thu Recovery · Fri Pull · Sat Optional walk/conditioning · Sun Rest</div></div>
+</section>
+<section id="diet" class="view">
+ <div class="card"><h2>Log a meal</h2><label>Food / meal</label><input id="foodName" placeholder="e.g. 4 slices bread, butter, Bovril and cheese"><div class="row"><div><label>Calories (estimate)</label><input id="foodCal" type="number" min="0" placeholder="e.g. 600"></div><div><label>Protein (g)</label><input id="foodPro" type="number" min="0" placeholder="e.g. 24"></div></div><div class="actions"><button class="primary" onclick="addFood()">Add food</button></div><p class="notice">Estimates are only as accurate as the portions entered. You can log a meal without exact numbers and update it later.</p></div>
+ <div class="card"><h3>Today's food</h3><div id="foodList" class="empty">No meals logged yet.</div></div>
+ <div class="card"><h3>Simple budget-friendly ideas</h3><div class="muted">Eggs + bread · oats + peanut butter · chicken + rice · tuna sandwiches · eggs + noodles · mince + pasta. No supplements required.</div></div>
+</section>
+<section id="progress" class="view">
+ <div class="card"><h2>Progress check-in</h2><div class="row"><div><label>Weight (kg)</label><input id="weight" type="number" step=".1" placeholder="optional"></div><div><label>Waist (cm)</label><input id="waist" type="number" step=".1" placeholder="optional"></div></div><label>Notes / strength wins</label><textarea id="progressNotes" placeholder="More push-ups? Better energy? Clothes fitting differently?"></textarea><button class="primary" onclick="saveProgress()">Save progress</button></div>
+ <div class="card"><h3>Progress history</h3><div id="progressList" class="empty">No progress check-ins yet.</div></div>
+</section>
+<section id="history" class="view">
+ <div class="card"><h2>Daily history</h2><div id="historyList" class="empty">Your saved daily logs will appear here.</div></div>
+ <div class="card"><h3>Targets & data</h3><div class="row"><div><label>Daily calorie target</label><input id="setCal" type="number" value="2300"></div><div><label>Daily protein target (g)</label><input id="setPro" type="number" value="110"></div></div><button class="primary" onclick="saveTargets()">Save targets</button><p class="notice">Targets are starting estimates, not medical advice. Adjust based on your current body weight, activity, appetite and progress. Your logs stay on this device/browser.</p><div class="actions"><button onclick="exportData()">Export backup</button><button class="danger" onclick="clearToday()">Clear today's log</button></div></div>
+</section>
+<footer>PHYSIQUE 2.0 · Consistency over perfection</footer>
+</main>
+<script>
+const key='physique20_v1';
+const todayKey=()=>new Date().toLocaleDateString('en-CA');
+const dayNames=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const plans={
+ Monday:{name:'Push day',items:[['Standard push-ups','3 × 8–12'],['Pike push-ups','3 × 6–10'],['Incline push-ups','2 × 10–15'],['Close-grip push-ups','2 × 6–10'],['Plank','3 × 30–45 sec']]},
+ Wednesday:{name:'Legs & core',items:[['Bodyweight squats','3 × 15'],['Reverse lunges','3 × 10 each'],['Glute bridges','3 × 15'],['Bulgarian split squats','2 × 8 each'],['Calf raises','3 × 20'],['Leg raises','3 × 10–12']]},
+ Friday:{name:'Pull day',items:[['Backpack bent-over rows','3 × 12'],['Backpack curls','3 × 12'],['Reverse snow angels','3 × 12'],['Superman holds','3 × 20 sec'],['Backpack hammer curls','2 × 12'],['Dead bugs','3 × 10 each']]}
+};
+let db=JSON.parse(localStorage.getItem(key)||'{}');
+let targets=db.targets||{cal:2300,pro:110};
+function save(){localStorage.setItem(key,JSON.stringify(db))}
+function day(){return dayNames[new Date().getDay()]}
+function getLog(){let k=todayKey();db.days=db.days||{};db.days[k]=db.days[k]||{foods:[],water:0,checks:{},done:[]};return db.days[k]}
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));if(id==='progress')renderProgress();if(id==='history')renderHistory()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.view));
+function render(){
+ let d=getLog(),c=d.foods.reduce((a,x)=>a+(+x.cal||0),0),p=d.foods.reduce((a,x)=>a+(+x.pro||0),0),plan=plans[day()];
+ document.getElementById('today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('calories').textContent=c;document.getElementById('protein').textContent=p+'g';document.getElementById('calTarget').textContent=targets.cal;document.getElementById('proTarget').textContent=targets.pro;
+ document.getElementById('calBar').style.width=Math.min(100,c/targets.cal*100)+'%';document.getElementById('proBar').style.width=Math.min(100,p/targets.pro*100)+'%';
+ document.getElementById('water').textContent=d.water;document.getElementById('waterBar').style.width=Math.min(100,d.water/8*100)+'%';
+ document.getElementById('workoutName').textContent=plan?plan.name:({Tuesday:'Recovery day',Thursday:'Recovery day',Saturday:'Optional conditioning',Sunday:'Rest day'}[day()]);
+ document.getElementById('workoutStatus').textContent=d.workout?'Done':(plan?'Pending':'—');document.getElementById('workBar').style.width=d.workout?'100%':'0%';
+ document.getElementById('focus').textContent=plan?'Today is '+plan.name+'. Complete the session at a controlled pace, then log your meals and water.':document.getElementById('workoutName').textContent+'. A walk or gentle mobility is optional.';
+ document.getElementById('sleep').value=d.checks.sleep||'';document.getElementById('steps').value=d.checks.steps||'';document.getElementById('mood').value=d.checks.mood||'';
+ renderTraining();renderFood();
+}
+function renderTraining(){let plan=plans[day()],box=document.getElementById('exerciseList');document.getElementById('trainingTitle').textContent=day()+' · '+(plan?plan.name:'Recovery / Rest');if(!plan){box.innerHTML='<p class="muted">No strength workout scheduled today. Recover, walk if you feel like it, and get ready for the next session.</p>';return}let d=getLog();box.innerHTML=plan.items.map((it,i)=>`<div class="item"><input type="checkbox" ${d.done.includes(i)?'checked':''} onchange="toggleExercise(${i},this.checked)"><div class="grow">${it[0]}<small>${it[1]}</small></div><span class="pill">Set goal</span></div>`).join('')}
+function toggleExercise(i,on){let d=getLog();d.done=d.done||[];d.done=on?[...new Set([...d.done,i])]:d.done.filter(x=>x!==i);save();render()}
+function finishWorkout(){let d=getLog();d.workout=true;save();render();alert('Workout marked complete. Nice work.')}
+function resetWorkout(){let d=getLog();d.done=[];d.workout=false;save();render()}
+function addWater(n){let d=getLog();d.water=Math.max(0,d.water+n);save();render()}
+function addFood(){let name=document.getElementById('foodName').value.trim();if(!name){alert('Add the food name first.');return}let d=getLog();d.foods.push({name,cal:+document.getElementById('foodCal').value||0,pro:+document.getElementById('foodPro').value||0});save();document.getElementById('foodName').value='';document.getElementById('foodCal').value='';document.getElementById('foodPro').value='';render()}
+function renderFood(){let d=getLog(),box=document.getElementById('foodList');box.innerHTML=d.foods.length?d.foods.map((f,i)=>`<div class="log"><strong>${escapeHtml(f.name)}</strong><div class="muted">${f.cal||'—'} kcal · ${f.pro||'—'} g protein <button class="small danger" onclick="removeFood(${i})">Remove</button></div></div>`).join(''):'<div class="empty">No meals logged yet.</div>'}
+function removeFood(i){let d=getLog();d.foods.splice(i,1);save();render()}
+function saveCheckin(){let d=getLog();d.checks={sleep:document.getElementById('sleep').value,steps:document.getElementById('steps').value,mood:document.getElementById('mood').value};save();alert('Check-in saved.');}
+function saveProgress(){let item={date:todayKey(),weight:document.getElementById('weight').value,waist:document.getElementById('waist').value,notes:document.getElementById('progressNotes').value};db.progress=db.progress||[];db.progress.unshift(item);save();document.getElementById('weight').value='';document.getElementById('waist').value='';document.getElementById('progressNotes').value='';renderProgress();alert('Progress saved.')}
+function renderProgress(){let a=db.progress||[];document.getElementById('progressList').innerHTML=a.length?a.map(x=>`<div class="log"><strong>${x.date}</strong><div class="muted">${x.weight?x.weight+' kg':''} ${x.waist?'· waist '+x.waist+' cm':''}</div>${escapeHtml(x.notes||'')}</div>`).join(''):'<div class="empty">No progress check-ins yet.</div>'}
+function renderHistory(){let a=db.days||{},keys=Object.keys(a).sort().reverse();document.getElementById('historyList').innerHTML=keys.length?keys.map(k=>{let d=a[k],cal=d.foods.reduce((s,x)=>s+(+x.cal||0),0),pro=d.foods.reduce((s,x)=>s+(+x.pro||0),0);return `<div class="log"><strong>${k}</strong><div class="muted">${d.foods.length} food entries · ${cal} kcal · ${pro} g protein · ${d.water} glasses water · ${d.workout?'Workout done':'Workout not marked done'}</div></div>`}).join(''):'<div class="empty">Your saved daily logs will appear here.</div>';document.getElementById('setCal').value=targets.cal;document.getElementById('setPro').value=targets.pro}
+function saveTargets(){targets={cal:+document.getElementById('setCal').value||2300,pro:+document.getElementById('setPro').value||110};db.targets=targets;save();render();alert('Targets saved.')}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='physique-2-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function clearToday(){if(confirm('Clear all of today’s food, water and workout entries?')){db.days[todayKey()]={foods:[],water:0,checks:{},done:[]};save();render()}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body></html>
