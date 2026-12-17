@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PHYSIQUE 2.0"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><title>PHYSIQUE 2.0</title><style>
-:root{--bg:#0b0c0f;--p:#15171c;--line:#292d36;--t:#f4f5f7;--m:#9ba2ae;--a:#c7f36b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui;padding:0 16px}header,main,nav{max-width:850px;margin:auto}header{padding:22px 0 12px}h1{margin:4px 0}.accent{color:var(--a)}.muted,.notice{color:var(--m)}nav{display:flex;gap:7px;overflow:auto;padding:8px 0 14px}button{background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:650}.active,.primary{background:var(--a);color:#111;border-color:var(--a)}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px}.big{font-size:25px;font-weight:800}.bar{height:7px;background:#30343d;border-radius:9px;margin-top:7px}.bar span{display:block;height:100%;background:var(--a);border-radius:9px}label{display:block;color:var(--m);font-size:12px;margin:9px 0 4px}input,textarea,select{width:100%;padding:10px;background:#101217;color:var(--t);border:1px solid var(--line);border-radius:9px;font:inherit}textarea{min-height:70px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item,.log{padding:10px 0;border-bottom:1px solid var(--line)}.item{display:flex;gap:10px;align-items:center}.item input{width:auto}.grow{flex:1}.item small{display:block;color:var(--m)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.notice{font-size:12px;line-height:1.5}.macrogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.macro{background:#1c1f26;padding:8px;border-radius:9px}.macro strong,.macro span{display:block}.macro span{font-size:11px;color:var(--m)}.danger{color:#ff7777}@media(max-width:500px){.macrogrid{grid-template-columns:1fr 1fr}}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PHYSIQUE 2.0"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><title>PHYSIQUE 2.0</title><style>
+:root{--bg:#0b0c0f;--p:#15171c;--line:#292d36;--t:#f4f5f7;--m:#9ba2ae;--a:#c7f36b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px system-ui;padding:0 16px}header,main,nav{max-width:850px;margin:auto}header{padding:22px 0 12px}h1{margin:4px 0}.accent{color:var(--a)}.muted,.notice{color:var(--m)}nav{display:flex;gap:7px;overflow:auto;padding:8px 0 14px}button{background:var(--p);color:var(--t);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:650}button.active,button.primary{background:var(--a);color:#111;border-color:var(--a)}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--p);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:11px}.big{font-size:25px;font-weight:800}.bar{height:7px;background:#30343d;border-radius:9px;margin-top:7px}.bar span{display:block;height:100%;background:var(--a);border-radius:9px}label{display:block;color:var(--m);font-size:12px;margin:9px 0 4px}input,textarea,select{width:100%;padding:10px;background:#101217;color:var(--t);border:1px solid var(--line);border-radius:9px;font:inherit}textarea{min-height:70px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.item,.log{padding:10px 0;border-bottom:1px solid var(--line)}.item{display:flex;gap:10px;align-items:center}.item input{width:auto}.grow{flex:1}.item small{display:block;color:var(--m)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.notice{font-size:12px;line-height:1.5}.macrogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.macro{background:#1c1f26;padding:8px;border-radius:9px}.macro strong,.macro span{display:block}.macro span{font-size:11px;color:var(--m)}.estimate-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}.estimate-item label{display:flex;align-items:center;gap:8px;margin:0}.estimate-item input{width:90px;padding:6px}.danger{color:#ff7777}@media(max-width:500px){.macrogrid{grid-template-columns:1fr 1fr}}
 </style></head><body>
 <header><div class="accent">YOUR PERSONAL FITNESS COMMAND CENTRE</div><h1>PHYSIQUE <span class="accent">2.0</span></h1><div id="today" class="muted"></div></header>
 <nav><button class="tab active" data-v="home">Overview</button><button class="tab" data-v="training">Training</button><button class="tab" data-v="diet">Nutrition</button><button class="tab" data-v="progress">Progress</button><button class="tab" data-v="history">History</button></nav><main>
@@ -11,11 +11,11 @@
 <div class="card"><h3>Today's focus</h3><p id="focus" class="muted"></p><button class="primary" onclick="show('training')">Open workout</button> <button onclick="show('diet')">Log food</button></div>
 <div class="card"><h3>Daily check-in</h3><div class="row"><div><label>Sleep hours</label><input id="sleep" type="number" step=".5"></div><div><label>Steps</label><input id="steps" type="number"></div></div><label>Mood</label><select id="mood"><option></option><option>Good</option><option>Okay</option><option>Tired</option><option>Not feeling well</option></select><button class="primary" onclick="checkin()">Save check-in</button></div></section>
 <section id="training" class="view"><div class="card"><h2 id="title"></h2><p class="notice">Rest 60–90 seconds. Use controlled form, stop if you feel pain, and leave 1–3 good reps in reserve.</p><div id="exercises"></div><div class="actions"><button class="primary" onclick="finish()">Finish workout</button><button onclick="resetWorkout()">Reset ticks</button></div></div><div class="card"><b>Weekly split</b><p class="muted">Mon Chest + Triceps · Tue Back + Biceps · Wed Legs + Abs · Thu Shoulders + Arms · Fri Full Upper Body · Sat Active Recovery · Sun Rest.</p><p class="notice">Bodyweight and secure backpack resistance only. Avoid unstable homemade weights. Progress gradually.</p></div></section>
-<section id="diet" class="view"><div class="card"><h2>Smart meal estimator</h2><p class="muted">Describe your meal and ingredients. The built-in estimator uses typical portions and works offline.</p><label>What did you eat?</label><textarea id="meal" placeholder="3 eggs, 4 slices Sasko white bread, butter and 2 slices cheese"></textarea><button class="primary" onclick="estimate()">Estimate nutrition</button><div id="estimateResult" class="notice"></div><div id="estimateActions" class="actions" style="display:none"><button class="primary" onclick="saveEstimate()">Add to today's log</button><button onclick="clearEstimate()">Edit</button></div><p class="notice">Approximate estimates, not live AI analysis. Include weights, quantities, brands, oils and sauces for better accuracy. Unrecognised ingredients are excluded. Review before saving.</p></div>
+<section id="diet" class="view"><div class="card"><h2>Free meal calculator</h2><p class="muted">Type what you ate in plain language. It estimates calories and macros on your device—no account, API key, or fees.</p><label>What did you eat?</label><textarea id="meal" placeholder="2 eggs, 2 slices of toast with butter, and a cup of milk"></textarea><button class="primary" onclick="estimate()">Estimate nutrition</button><div id="estimateResult" class="notice" aria-live="polite"></div><div id="estimateActions" class="actions" style="display:none"><button id="saveEstimateButton" class="primary" onclick="saveEstimate()">Add to today's log</button><button onclick="clearEstimate()">Edit meal</button></div><p class="notice">These are approximate estimates from common serving sizes, not AI or medical advice. Edit recognised portions and check anything marked as not included before saving.</p></div>
 <div class="card"><h3>Manual meal entry</h3><label>Meal</label><input id="fname"><div class="row"><div><label>Calories</label><input id="fcal" type="number"></div><div><label>Protein (g)</label><input id="fpro" type="number"></div></div><div class="row"><div><label>Carbs (g)</label><input id="fcarb" type="number"></div><div><label>Fat (g)</label><input id="ffat" type="number"></div></div><button class="primary" onclick="addFood()">Add manually</button></div>
 <div class="card"><h3>Today's food</h3><div id="foods"></div><div class="macrogrid"><div class="macro"><strong id="sumcal">0</strong><span>kcal</span></div><div class="macro"><strong id="sumpro">0g</strong><span>Protein</span></div><div class="macro"><strong id="sumcarb">0g</strong><span>Carbs</span></div><div class="macro"><strong id="sumfat">0g</strong><span>Fat</span></div></div></div></section>
 <section id="progress" class="view"><div class="card"><h2>Progress check-in</h2><div class="row"><div><label>Weight kg</label><input id="weight" type="number" step=".1"></div><div><label>Waist cm</label><input id="waist" type="number" step=".1"></div></div><label>Notes / strength wins</label><textarea id="notes"></textarea><button class="primary" onclick="saveProgress()">Save progress</button></div><div class="card"><h3>Progress history</h3><div id="progressList"></div></div></section>
-<section id="history" class="view"><div class="card"><h3>Daily history</h3><div id="historyList"></div></div><div class="card"><h3>Targets & backup</h3><div class="row"><div><label>Calories</label><input id="setcal" type="number" value="2300"></div><div><label>Protein g</label><input id="setpro" type="number" value="110"></div></div><button class="primary" onclick="targetsSave()">Save targets</button><p class="notice">Data stays in this browser/device. Export backups regularly; no cloud sync yet.</p><button onclick="backup()">Export backup</button> <button class="danger" onclick="clearToday()">Clear today</button></div></section>
+<section id="history" class="view"><div class="card"><h3>Daily history</h3><div id="historyList"></div></div><div class="card"><h3>Targets & backup</h3><div class="row"><div><label>Calories</label><input id="setcal" type="number" value="2300"></div><div><label>Protein g</label><input id="setpro" type="number" value="110"></div></div><button class="primary" onclick="targetsSave()">Save targets</button><p class="notice">Data stays in this browser/device. Export backups regularly; no cloud sync yet.</p><div class="actions"><button onclick="backup()">Export backup</button><button onclick="document.getElementById('restoreFile').click()">Restore backup</button></div><input id="restoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(this.files[0]);this.value=''"><p class="notice">Restoring replaces the data currently saved on this device.</p><button class="danger" onclick="clearToday()">Clear today</button></div></section>
 </main><script>
 const KEY='physique20_v1',days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const plan={Monday:['Chest + Triceps',[['Standard push-ups','3 × 10–12'],['Incline push-ups','3 × 12'],['Decline push-ups','3 × 8'],['Close-grip push-ups','3 × 8'],['Diamond push-ups','2 × 6–8']]],Tuesday:['Back + Biceps',[['Backpack bent-over rows','4 × 12'],['Single-arm backpack rows','3 × 10 each'],['Backpack bicep curls','3 × 12'],['Backpack hammer curls','3 × 12'],['Reverse snow angels','3 × 15'],['Superman holds','3 × 20 sec']]],Wednesday:['Legs + Abs',[['Bodyweight squats','4 × 15'],['Reverse lunges','3 × 12 each'],['Bulgarian split squats','3 × 10 each'],['Glute bridges','3 × 15'],['Calf raises','4 × 20'],['Leg raises','3 × 12'],['Planks','3 × 40 sec']]],Thursday:['Shoulders + Arms',[['Pike push-ups','3 × 8'],['Backpack lateral raises','3 × 12'],['Reverse snow angels','3 × 15'],['Backpack curls','3 × 12'],['Hammer curls','3 × 12'],['Close-grip push-ups','2 × 10']]],Friday:['Full Upper Body',[['Push-ups','3 × 12'],['Backpack rows','3 × 12'],['Pike push-ups','3 × 8'],['Backpack curls','2 × 12'],['Close-grip push-ups','2 × 10'],['Planks','3 × 45 sec']]],Saturday:['Active Recovery',[['Easy walk','20–30 min'],['Full-body stretching','5–10 min'],['Hip and shoulder mobility','5 min']]],Sunday:['Rest Day',[]]};
@@ -33,18 +33,130 @@ function resetWorkout(){let d=log();d.done=[];d.workout=false;save();render()}
 function changeWater(n){let d=log();d.water=Math.max(0,d.water+n);save();render()}
 function checkin(){log().checks={sleep:sleep.value,steps:steps.value,mood:mood.value};save();alert('Check-in saved')}
 function addFood(){let fname=document.getElementById('fname'),fcal=document.getElementById('fcal'),fpro=document.getElementById('fpro'),fcarb=document.getElementById('fcarb'),ffat=document.getElementById('ffat');if(!fname.value.trim())return alert('Enter a meal name');log().foods.push({name:fname.value,cal:+fcal.value||0,pro:+fpro.value||0,carb:+fcarb.value||0,fat:+ffat.value||0});['fname','fcal','fpro','fcarb','ffat'].forEach(id=>document.getElementById(id).value='');save();render()}
-const foodsDB=[['eggs','egg',72,6.3,.4,4.8],['sasko white bread','slice',80,2.7,15,1.1],['white bread','slice',80,2.7,15,1.1],['bread','slice',80,2.7,15,1.1],['cheese','slice',85,5,.5,7],['butter','tablespoon',102,.1,0,11.5],['bovril','teaspoon',10,1.5,1,.1],['peanut butter','tablespoon',95,3.5,3.5,8],['chicken','100g',165,31,0,3.6],['rice','cup cooked',205,4.3,45,.4],['noodles','cup cooked',220,7,43,1.3],['pasta','cup cooked',220,7,43,1.3],['oats','40g serving',152,5.3,27,2.7],['banana','medium',105,1.3,27,.4],['milk','cup',122,8,12,5],['tuna','100g',116,26,0,1],['mince','100g cooked',250,26,0,15],['potato','medium',160,4,37,.2],['yoghurt','170g',110,10,12,2],['oil','tablespoon',119,0,0,13.5],['avocado','half',120,1.5,6,11]];
-const words={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
-function estimate(){let estimateResult=document.getElementById('estimateResult'),estimateActions=document.getElementById('estimateActions');let mealInput=document.getElementById('meal'),t=mealInput.value.toLowerCase(),sum=[0,0,0,0],found=[];foodsDB.forEach(f=>{let re=new RegExp('(\\d+|one|two|three|four|five|six|seven|eight|nine|ten)?\\s*(?:slices?|pieces?|cups?|tbsp|tablespoons?|teaspoons?)?\\s*(?:of\\s*)?'+f[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),m=t.match(re);if(!m)return;let q=m[1]?(words[m[1]]||+m[1]||1):1;if(f[1]==='100g'){let g=t.match(new RegExp('(\\d+)\\s*g\\s*(?:of\\s*)?'+f[0]));if(g)q=+g[1]/100}for(let i=0;i<4;i++)sum[i]+=f[i+2]*q;found.push(q+' × '+f[0]+' ('+f[1]+')')});if(!found.length){estimateResult.textContent='No supported ingredients recognised yet. Try eggs, bread, cheese, butter, chicken, rice, pasta, oats, tuna or banana.';estimateActions.style.display='none';pending=null;return}pending={name:mealInput.value,cal:sum[0],pro:sum[1],carb:sum[2],fat:sum[3]};estimateResult.innerHTML='<b>Estimated total</b><div class="macrogrid"><div class="macro"><strong>'+Math.round(sum[0])+'</strong><span>kcal</span></div><div class="macro"><strong>'+sum[1].toFixed(1)+'g</strong><span>Protein</span></div><div class="macro"><strong>'+sum[2].toFixed(1)+'g</strong><span>Carbs</span></div><div class="macro"><strong>'+sum[3].toFixed(1)+'g</strong><span>Fat</span></div></div><p>Recognised: '+found.join('; ')+'</p><p>Review quantities before saving. This is a basic offline estimate, not AI or a live food database.</p>';estimateActions.style.display='flex'}
-function saveEstimate(){let meal=document.getElementById('meal');if(!pending)return;log().foods.push({...pending,cal:Math.round(pending.cal),estimated:true});save();meal.value='';clearEstimate();render()}
+const foodsDB=[
+ {name:'eggs',aliases:['egg','eggs'],unit:'each',grams:50,n:[72,6.3,.4,4.8]},
+ {name:'white bread',aliases:['sasko white bread','white bread','toast','bread'],unit:'slice',grams:30,n:[80,2.7,15,1.1]},
+ {name:'cheese',aliases:['cheese'],unit:'slice',grams:20,n:[85,5,.5,7]},
+ {name:'butter',aliases:['butter'],unit:'tablespoon',grams:14,n:[102,.1,0,11.5]},
+ {name:'margarine',aliases:['margarine'],unit:'tablespoon',grams:14,n:[100,0,0,11]},
+ {name:'Bovril',aliases:['bovril'],unit:'teaspoon',grams:6,n:[10,1.5,1,.1]},
+ {name:'peanut butter',aliases:['peanut butter'],unit:'tablespoon',grams:16,n:[95,3.5,3.5,8]},
+ {name:'chicken',aliases:['chicken breast','chicken'],unit:'100g',grams:100,n:[165,31,0,3.6]},
+ {name:'rice',aliases:['rice'],unit:'cup cooked',grams:160,n:[205,4.3,45,.4]},
+ {name:'noodles',aliases:['noodles','noodle'],unit:'cup cooked',grams:140,n:[220,7,43,1.3]},
+ {name:'pasta',aliases:['pasta','spaghetti'],unit:'cup cooked',grams:140,n:[220,7,43,1.3]},
+ {name:'oats',aliases:['oats','oatmeal','porridge'],unit:'40g serving',grams:40,n:[152,5.3,27,2.7]},
+ {name:'banana',aliases:['banana','bananas'],unit:'medium',grams:118,n:[105,1.3,27,.4]},
+ {name:'milk',aliases:['milk'],unit:'cup',grams:240,n:[122,8,12,5]},
+ {name:'tuna',aliases:['tuna'],unit:'100g',grams:100,n:[116,26,0,1]},
+ {name:'mince',aliases:['mince','ground beef'],unit:'100g cooked',grams:100,n:[250,26,0,15]},
+ {name:'potato',aliases:['potatoes','potato'],unit:'medium',grams:170,n:[160,4,37,.2]},
+ {name:'yoghurt',aliases:['yoghurt','yogurt'],unit:'170g',grams:170,n:[110,10,12,2]},
+ {name:'oil',aliases:['olive oil','oil'],unit:'tablespoon',grams:14,n:[119,0,0,13.5]},
+ {name:'avocado',aliases:['avocado'],unit:'medium',grams:150,n:[240,3,12,22]},
+ {name:'apple',aliases:['apple','apples'],unit:'medium',grams:182,n:[95,.5,25,.3]},
+ {name:'orange',aliases:['orange','oranges'],unit:'medium',grams:130,n:[62,1.2,15,.2]},
+ {name:'sugar',aliases:['sugar'],unit:'teaspoon',grams:4,n:[16,0,4,0]},
+ {name:'tomato',aliases:['tomatoes','tomato'],unit:'medium',grams:123,n:[22,1.1,4.8,.2]}
+];
+const words={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,half:.5,quarter:.25};
+const ignoredEstimateWords=new Set('a an and ate about approx approximately around as at baked boiled bowl bowls cooked cup cups of for fried from g gram grams grilled had i in kg kilogram kilograms large little medium ml my oz ounce ounces piece pieces plate plates poached raw roasted scrambled serving servings side slice slices small tablespoon tablespoons tbsp teaspoon teaspoons toasted tsp with'.split(' '));
+function estimateUnknown(text,matches){
+ let remaining=text.split('');
+ matches.forEach(m=>{for(let i=m.start;i<m.end;i++)remaining[i]=' '});
+ return [...new Set((remaining.join('').match(/[a-z]+/g)||[]).filter(word=>!ignoredEstimateWords.has(word)))];
+}
+function estimateTotals(){
+ let totals={cal:0,pro:0,carb:0,fat:0};
+ pending.items.forEach(item=>{['cal','pro','carb','fat'].forEach((key,i)=>totals[key]+=item.food.n[i]*item.quantity)});
+ Object.assign(pending,totals);
+ return totals;
+}
+function estimate(){
+ let estimateResult=document.getElementById('estimateResult'),estimateActions=document.getElementById('estimateActions'),mealInput=document.getElementById('meal'),text=mealInput.value.toLowerCase().replace(/½/g,' 0.5 ').replace(/¼/g,' 0.25 ').replace(/¾/g,' 0.75 ').replace(/(\d+)\s*\/\s*(\d+)/g,(_,n,d)=>String(+n/+d));
+ let matches=[];
+ foodsDB.forEach(food=>food.aliases.forEach(alias=>{
+  let escaped=alias.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+'),re=new RegExp('\\b'+escaped+'\\b','g'),m;
+  while((m=re.exec(text))!==null)matches.push({start:m.index,end:re.lastIndex,food,alias});
+ }));
+ matches.sort((a,b)=>a.start-b.start||(b.end-b.start)-(a.end-a.start));
+ let selected=[],lastEnd=-1;
+ matches.forEach(m=>{if(m.start>=lastEnd){selected.push(m);lastEnd=m.end}});
+ let unknown=estimateUnknown(text,selected);
+ if(!selected.length){
+  pending=null;
+  estimateActions.style.display='none';
+  estimateResult.textContent=unknown.length?'No supported foods recognised. Not included: '+unknown.join(', ')+'.':'Enter a meal with foods such as eggs, bread, chicken, rice, oats, fruit or milk.';
+  return;
+ }
+ let items=[];
+ selected.forEach(m=>{
+  let before=text.slice(Math.max(0,m.start-50),m.start).replace(/(?:\b(?:baked|boiled|cooked|fried|grilled|large|medium|poached|raw|roasted|scrambled|small|toasted)\b\s*)+$/,'').trimEnd(),q=1,unit='';
+  let amount=before.match(/(a|an|one|two|three|four|five|six|seven|eight|nine|ten|half|quarter|\d+(?:\.\d+)?)\s*(kg|kilograms?|g|grams?|ml|millilit(?:er|re)s?|oz|ounces?|lbs?|pounds?|cups?|tablespoons?|tbsp|teaspoons?|tsp|slices?|pieces?|servings?|bowls?|plates?|medium)\s*(?:of\s*|an?\s*)?$/i)
+   ||before.match(/(a|an|one|two|three|four|five|six|seven|eight|nine|ten|half|quarter|\d+(?:\.\d+)?)\s*(?:of\s*|an?\s*)?$/i);
+  if(amount){q=words[amount[1]]||parseFloat(amount[1])||1;unit=(amount[2]||'').toLowerCase()}
+  let scale=q;
+  if(unit==='kg'||unit==='kilogram'||unit==='kilograms')scale=q*1000/m.food.grams;
+  else if(unit==='g'||unit==='gram'||unit==='grams')scale=q/m.food.grams;
+  else if(unit==='oz'||unit==='ounce'||unit==='ounces')scale=q*28.3495/m.food.grams;
+  else if(unit==='lb'||unit==='lbs'||unit==='pound'||unit==='pounds')scale=q*453.592/m.food.grams;
+  else if(unit==='ml'||unit.startsWith('milliliter'))scale=q/(m.food.unit==='cup'?240:m.food.grams);
+  else if(unit==='bowl'||unit==='bowls'||unit==='plate'||unit==='plates')scale=q*1.5;
+  else if(unit==='half'&&m.food.unit==='half')scale=q;
+  items.push({food:m.food,quantity:scale});
+ });
+ pending={name:mealInput.value,items,unknown};
+ renderEstimate();
+}
+function renderEstimate(){
+ let estimateResult=document.getElementById('estimateResult'),estimateActions=document.getElementById('estimateActions'),saveButton=document.getElementById('saveEstimateButton'),totals=estimateTotals();
+ let items=pending.items.map((item,i)=>'<div class="estimate-item"><span>'+esc(item.food.name)+' <small class="muted">('+esc(item.food.unit)+')</small></span><label>Portions<input type="number" min="0" max="1000" step="0.25" value="'+item.quantity+'" aria-label="Portions of '+esc(item.food.name)+'" oninput="updateEstimateQuantity('+i+',this)"></label></div>').join('');
+ let missing=pending.unknown.length?'<p class="danger">Not included: '+esc(pending.unknown.join(', '))+'. Add these manually or edit the meal description.</p>':'';
+ estimateResult.innerHTML='<b>Estimated total</b>'+items+'<div class="macrogrid"><div class="macro"><strong id="estimateCal">'+Math.round(totals.cal)+'</strong><span>kcal</span></div><div class="macro"><strong id="estimatePro">'+totals.pro.toFixed(1)+'g</strong><span>Protein</span></div><div class="macro"><strong id="estimateCarb">'+totals.carb.toFixed(1)+'g</strong><span>Carbs</span></div><div class="macro"><strong id="estimateFat">'+totals.fat.toFixed(1)+'g</strong><span>Fat</span></div></div>'+missing;
+ saveButton.textContent=pending.unknown.length?'Add incomplete estimate':'Add to today\'s log';
+ estimateActions.style.display='flex';
+}
+function updateEstimateQuantity(index,input){
+ if(!pending||!pending.items[index])return;
+ let quantity=input.value.trim()===''?0:Number(input.value);
+ if(!Number.isFinite(quantity)||quantity<0||quantity>1000){input.value=pending.items[index].quantity;return}
+ pending.items[index].quantity=quantity;
+ let totals=estimateTotals();
+ document.getElementById('estimateCal').textContent=Math.round(totals.cal);
+ document.getElementById('estimatePro').textContent=totals.pro.toFixed(1)+'g';
+ document.getElementById('estimateCarb').textContent=totals.carb.toFixed(1)+'g';
+ document.getElementById('estimateFat').textContent=totals.fat.toFixed(1)+'g';
+}
+function saveEstimate(){let meal=document.getElementById('meal');if(!pending)return;let totals=estimateTotals();log().foods.push({name:pending.name,cal:Math.round(totals.cal),pro:totals.pro,carb:totals.carb,fat:totals.fat,estimated:true,incomplete:pending.unknown.length>0});save();meal.value='';clearEstimate();render()}
 function clearEstimate(){pending=null;document.getElementById('estimateResult').textContent='';document.getElementById('estimateActions').style.display='none'}
-function foodRender(){let foods=document.getElementById('foods'),sumcal=document.getElementById('sumcal'),sumpro=document.getElementById('sumpro'),sumcarb=document.getElementById('sumcarb'),sumfat=document.getElementById('sumfat'),d=log(),sum=k=>d.foods.reduce((s,x)=>s+(+x[k]||0),0);foods.innerHTML=d.foods.length?d.foods.map((f,i)=>`<div class="log"><b>${esc(f.name)}</b><div class="muted">${f.cal} kcal · ${f.pro}g protein · ${f.carb||0}g carbs · ${f.fat||0}g fat ${f.estimated?'· estimate':''} <button onclick="removeFood(${i})">Remove</button></div></div>`).join(''):'<p class="muted">No meals logged yet.</p>';sumcal.textContent=Math.round(sum('cal'));sumpro.textContent=sum('pro').toFixed(1)+'g';sumcarb.textContent=sum('carb').toFixed(1)+'g';sumfat.textContent=sum('fat').toFixed(1)+'g'}
+function foodRender(){let foods=document.getElementById('foods'),sumcal=document.getElementById('sumcal'),sumpro=document.getElementById('sumpro'),sumcarb=document.getElementById('sumcarb'),sumfat=document.getElementById('sumfat'),d=log(),sum=k=>d.foods.reduce((s,x)=>s+(+x[k]||0),0);foods.innerHTML=d.foods.length?d.foods.map((f,i)=>`<div class="log"><b>${esc(f.name)}</b><div class="muted">${f.cal} kcal · ${f.pro}g protein · ${f.carb||0}g carbs · ${f.fat||0}g fat ${f.estimated?'· estimate':''} ${f.incomplete?'· incomplete':''} <button onclick="removeFood(${i})">Remove</button></div></div>`).join(''):'<p class="muted">No meals logged yet.</p>';sumcal.textContent=Math.round(sum('cal'));sumpro.textContent=sum('pro').toFixed(1)+'g';sumcarb.textContent=sum('carb').toFixed(1)+'g';sumfat.textContent=sum('fat').toFixed(1)+'g'}
 function removeFood(i){log().foods.splice(i,1);save();render()}
 function saveProgress(){let weight=document.getElementById('weight'),waist=document.getElementById('waist'),notes=document.getElementById('notes');db.progress=db.progress||[];db.progress.unshift({date:date(),weight:weight.value,waist:waist.value,notes:notes.value});save();progressRender();alert('Progress saved')}
 function progressRender(){let progressList=document.getElementById('progressList');progressList.innerHTML=(db.progress||[]).map(x=>`<div class="log"><b>${x.date}</b><div class="muted">${x.weight||''} kg ${x.waist?'· waist '+x.waist+' cm':''}</div>${esc(x.notes||'')}</div>`).join('')||'<p class="muted">No progress entries yet.</p>'}
 function historyRender(){let historyList=document.getElementById('historyList'),setcal=document.getElementById('setcal'),setpro=document.getElementById('setpro');historyList.innerHTML=Object.keys(db.days||{}).sort().reverse().map(k=>{let d=db.days[k],c=d.foods.reduce((s,x)=>s+(+x.cal||0),0),p=d.foods.reduce((s,x)=>s+(+x.pro||0),0);return `<div class="log"><b>${k}</b><div class="muted">${d.foods.length} food entries · ${Math.round(c)} kcal · ${Math.round(p)}g protein · ${d.water||0} glasses · ${d.workout?'workout done':'not marked done'}</div></div>`}).join('')||'<p class="muted">No daily history yet.</p>';setcal.value=target.cal;setpro.value=target.pro}
 function targetsSave(){let setcal=document.getElementById('setcal'),setpro=document.getElementById('setpro');target={cal:+setcal.value||2300,pro:+setpro.value||110};save();render()}
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='physique20-backup.json';a.click();URL.revokeObjectURL(u)}
+function validBackup(data){
+ const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value),number=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0,dateKey=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value),numericText=value=>typeof value==='string'&&(value===''||(Number.isFinite(Number(value))&&Number(value)>=0));
+ if(!record(data)||!record(data.days))return false;
+ if(data.targets!==undefined&&(!record(data.targets)||!number(data.targets.cal)||!number(data.targets.pro)))return false;
+ if(!Object.entries(data.days).every(([key,d])=>dateKey(key)&&record(d)&&Array.isArray(d.foods)&&number(d.water)&&record(d.checks)&&Array.isArray(d.done)&&d.done.every(Number.isInteger)&&d.foods.every(f=>record(f)&&typeof f.name==='string'&&number(f.cal)&&number(f.pro)&&number(f.carb)&&number(f.fat)&&(f.estimated===undefined||typeof f.estimated==='boolean')&&(f.incomplete===undefined||typeof f.incomplete==='boolean'))))return false;
+ if(data.progress!==undefined&&(!Array.isArray(data.progress)||!data.progress.every(p=>record(p)&&dateKey(p.date)&&numericText(p.weight)&&numericText(p.waist)&&typeof p.notes==='string')))return false;
+ return true;
+}
+async function restoreBackup(file){
+ if(!file)return;
+ let imported;
+ try{imported=JSON.parse(await file.text())}catch{alert('Could not read a valid JSON backup file.');return}
+ if(!validBackup(imported)){alert('This file is not a valid PHYSIQUE 2.0 backup. Your current data has not changed.');return}
+ if(!confirm('Restore this backup? It will replace all PHYSIQUE 2.0 data on this device.'))return;
+ let restoredTarget=imported.targets||{cal:2300,pro:110};
+ imported.targets=restoredTarget;
+ localStorage.setItem(KEY,JSON.stringify(imported));
+ db=imported;target=restoredTarget;
+ render();historyRender();progressRender();
+ alert('Backup restored successfully.');
+}
 function clearToday(){if(confirm('Clear today’s food, water and workout entries?')){db.days[date()]={foods:[],water:0,checks:{},done:[]};save();render()}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 render();
